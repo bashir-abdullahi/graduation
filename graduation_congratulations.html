@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congratulations Graduate!</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(135deg, #30104f, #873c9c, #e66a9c);
+}
+.message { z-index: 2; padding: 24px; max-width: 720px; animation: appear 1.2s ease-out both; }
+h1 { font-size: clamp(2rem, 7vw, 3.5rem); }
+h2 { font-size: clamp(1.4rem, 5vw, 2rem); }
+p { font-size: clamp(1rem, 3vw, 1.25rem); line-height: 1.7; }
+.emoji {
+  position: absolute;
+  bottom: -70px;
+  font-size: clamp(2rem, 5vw, 2.5rem);
+  animation: rise linear forwards;
+  pointer-events: none;
+}
+@keyframes rise {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+</style>
+</head>
+<body>
+<main class="message">
+  <h1>🎓 Congratulations! 🎓</h1>
+  <h2>You Made It! 💐</h2>
+  <p>Your hard work and dedication have finally paid off.<br>
+  May this achievement open doors to greater opportunities.<br>
+  Keep shining and reaching for the stars!</p>
+  <h2>Class of 2026 🎉🎈</h2>
+</main>
+<script>
+const emojis = ["💐", "🎉", "🎈", "🎓", "✨"];
+function celebrate() {
+  const item = document.createElement("span");
+  item.className = "emoji";
+  item.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(item);
+  setTimeout(() => item.remove(), 10500);
+}
+for (let i = 0; i < 18; i++) setTimeout(celebrate, i * 300);
+setInterval(celebrate, 450);
+</script>
+</body>
+</html>
